@@ -19,6 +19,9 @@ dist/
 frontend/dist/
 .vite/
 
+# local tooling
+.claude/
+
 # editors / os
 .vscode/
 .idea/
