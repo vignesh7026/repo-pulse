@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
-import { GitBranch, RotateCcw, Star, Users } from "lucide-react";
+import { Check, Copy, Download, GitBranch, RotateCcw, Star, Users } from "lucide-react";
+import { useState } from "react";
+import { buildTextSummary, downloadJson } from "../lib/export";
 import type { AnalyzeResponse } from "../types";
 import { AuthorEntropy } from "./AuthorEntropy";
 import { DimensionRadar } from "./DimensionRadar";
@@ -23,6 +25,17 @@ const item = {
 
 export function Dashboard({ result, onReset }: { result: AnalyzeResponse; onReset: () => void }) {
   const { repo } = result;
+  const [copied, setCopied] = useState(false);
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(buildTextSummary(result));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* clipboard permission denied; silently ignore */
+    }
+  }
 
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="mx-auto flex w-full max-w-5xl flex-col gap-6">
@@ -45,15 +58,35 @@ export function Dashboard({ result, onReset }: { result: AnalyzeResponse; onRese
             <span>{result.commits_analyzed} commits analyzed</span>
           </div>
         </div>
-        <motion.button
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.97 }}
-          onClick={onReset}
-          className="flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--color-border)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-text)]"
-        >
-          <RotateCcw size={13} />
-          Analyze another
-        </motion.button>
+        <div className="flex items-center gap-2">
+          <motion.button
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            onClick={handleCopy}
+            className="flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--color-border)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-text)]"
+          >
+            {copied ? <Check size={13} className="text-[var(--color-good)]" /> : <Copy size={13} />}
+            {copied ? "Copied" : "Copy summary"}
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            onClick={() => downloadJson(result)}
+            className="flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--color-border)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-text)]"
+          >
+            <Download size={13} />
+            JSON
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            onClick={onReset}
+            className="flex items-center gap-1.5 rounded-[var(--radius-control)] border border-[var(--color-border)] px-3 py-1.5 text-xs font-medium text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-text)]"
+          >
+            <RotateCcw size={13} />
+            Analyze another
+          </motion.button>
+        </div>
       </motion.div>
 
       <motion.div variants={item} className="card flex flex-col items-center gap-2 py-8">
