@@ -2,7 +2,8 @@
 
 Paste a public GitHub repository URL. Get a deterministic 0–100 health score from a custom heuristic engine, plus an LLM-generated executive risk audit, rendered as an animated analytics dashboard.
 
-**Live app:** _add your deployed URL here after deploying_
+**Live app:** https://frontend-pink-sigma-52.vercel.app
+**Backend API:** https://repo-pulse.onrender.com (note: Render free tier spins down when idle — the first request after inactivity can take ~30-60s to cold-start)
 **Spec:** [SPEC.md](./SPEC.md) — authored before implementation
 **Dev log / AI tooling audit:** [DEVELOPMENT_LOG.md](./DEVELOPMENT_LOG.md)
 
