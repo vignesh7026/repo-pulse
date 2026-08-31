@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, Activity } from "lucide-react";
 import { useRef, useState } from "react";
 import { Dashboard } from "./components/Dashboard";
+import { ExampleRepos } from "./components/ExampleRepos";
 import { LoadingSequence, type Stage } from "./components/LoadingSequence";
 import { type AdvancedFields, UrlForm } from "./components/UrlForm";
 import { ApiRequestError, analyzeRepo } from "./lib/api";
@@ -90,8 +91,16 @@ export default function App() {
 
       <AnimatePresence mode="wait">
         {view === "idle" && (
-          <motion.div key="idle" exit={{ opacity: 0, y: -10 }} className="flex w-full justify-center">
+          <motion.div
+            key="idle"
+            exit={{ opacity: 0, y: -10 }}
+            className="flex w-full flex-col items-center"
+          >
             <UrlForm onSubmit={handleSubmit} disabled={false} errorMessage={null} />
+            <ExampleRepos
+              disabled={false}
+              onPick={(url) => handleSubmit(url, { githubToken: "", llmApiKey: "", llmBaseUrl: "", llmModel: "" })}
+            />
           </motion.div>
         )}
 
