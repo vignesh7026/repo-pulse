@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { Check, Copy, Download, GitBranch, RotateCcw, Star, Users } from "lucide-react";
 import { useState } from "react";
 import { buildTextSummary, downloadJson } from "../lib/export";
@@ -10,7 +10,7 @@ import { FlaggedCommits } from "./FlaggedCommits";
 import { ScoreGauge } from "./ScoreGauge";
 import { TierDistribution } from "./TierDistribution";
 
-const container = {
+const container: Variants = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
@@ -18,7 +18,7 @@ const container = {
   },
 };
 
-const item = {
+const item: Variants = {
   hidden: { opacity: 0, y: 16 },
   show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
 };

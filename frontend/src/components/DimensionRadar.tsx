@@ -82,8 +82,8 @@ export function DimensionRadar({ dimensions }: { dimensions: DimensionScores }) 
 }
 
 interface RadarTickProps {
-  x?: number;
-  y?: number;
+  x?: number | string;
+  y?: number | string;
   payload?: { value: string };
   data: { key: keyof DimensionScores; label: string }[];
   selected: keyof DimensionScores;
