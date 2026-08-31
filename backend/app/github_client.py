@@ -2,9 +2,10 @@ import asyncio
 
 import httpx
 
-MAX_COMMITS = 200
+MAX_COMMITS = 100
 PER_PAGE = 100
 GITHUB_API = "https://api.github.com"
+COMMIT_DETAIL_CONCURRENCY = 20
 
 
 class GitHubError(Exception):
@@ -108,7 +109,7 @@ async def fetch_commits(client: httpx.AsyncClient, owner: str, repo: str, token:
 
     commits = commits[:MAX_COMMITS]
 
-    semaphore = asyncio.Semaphore(10)
+    semaphore = asyncio.Semaphore(COMMIT_DETAIL_CONCURRENCY)
     detailed = await asyncio.gather(
         *[_fetch_commit_detail(client, owner, repo, c["sha"], headers, semaphore) for c in commits]
     )

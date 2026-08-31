@@ -11,16 +11,31 @@ export class ApiRequestError extends Error {
   }
 }
 
+const REQUEST_TIMEOUT_MS = 90_000;
+
 export async function analyzeRepo(request: AnalyzeRequest): Promise<AnalyzeResponse> {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
   let response: Response;
   try {
     response = await fetch(`${API_BASE}/api/analyze`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(request),
+      signal: controller.signal,
     });
-  } catch {
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") {
+      throw new ApiRequestError(
+        0,
+        "Analysis is taking longer than expected (large repos can take a while on a free-tier backend). " +
+          "Try again, use a smaller repo, or add a GitHub token to speed up API calls.",
+      );
+    }
     throw new ApiRequestError(0, "Could not reach the RepoPulse backend. Is it running?");
+  } finally {
+    clearTimeout(timeoutId);
   }
 
   if (!response.ok) {

@@ -30,7 +30,7 @@ backend/   FastAPI (Python) — GitHub client, scoring engine, LLM client, MCP s
 ## 3. GitHub ingestion
 
 - Accepts `https://github.com/owner/repo`, with/without `.git`, trailing slash, or branch suffix.
-- Fetches: repo metadata (stars, default branch, created/pushed_at, contributor count), and up to the most recent **200 commits** (bounded window), each with message, author login, timestamp, and per-commit stats (additions/deletions/files changed via the commit detail endpoint).
+- Fetches: repo metadata (stars, default branch, created/pushed_at, contributor count), and up to the most recent **100 commits** (bounded window — GitHub's commit-list endpoint doesn't include diff stats, so each commit requires its own detail request; 100 keeps real-world latency reasonable on a free-tier deployment while still giving the scoring engine a representative sample), each with message, author login, timestamp, and per-commit stats (additions/deletions/files changed via the commit detail endpoint).
 - Paginates the GitHub REST API correctly (`per_page=100`, follows `Link` headers) up to the 200-commit cap.
 - Optional `GITHUB_TOKEN` (server `.env`, or supplied per-request from the UI) raises the rate limit from 60/hr to 5,000/hr.
 
